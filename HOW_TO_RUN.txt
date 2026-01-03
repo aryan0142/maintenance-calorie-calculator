@@ -1,0 +1,144 @@
+═══════════════════════════════════════════════════════════════
+  MAINTENANCE CALORIE CALCULATOR - HOW TO RUN
+═══════════════════════════════════════════════════════════════
+
+STEP 1: INSTALL DEPENDENCIES
+─────────────────────────────────────────────────────────────
+Open your terminal/command prompt in this folder and run:
+
+    pip install -r requirements.txt
+
+This installs FastAPI and its dependencies.
+
+
+STEP 2: START THE SERVER
+─────────────────────────────────────────────────────────────
+Run this command:
+
+    uvicorn main:app --reload
+
+You should see output like:
+    INFO:     Uvicorn running on http://127.0.0.1:8000
+
+
+STEP 3: OPEN IN BROWSER
+─────────────────────────────────────────────────────────────
+Open your web browser and go to:
+
+    http://127.0.0.1:8000
+
+The calculator will load and you can start using it!
+
+
+STEP 4: STOP THE SERVER
+─────────────────────────────────────────────────────────────
+Press Ctrl+C in the terminal to stop the server.
+
+
+═══════════════════════════════════════════════════════════════
+  HOW IT WORKS (Frontend ↔ Backend Communication)
+═══════════════════════════════════════════════════════════════
+
+1. USER FILLS FORM
+   The HTML page (templates/index.html) displays a form with
+   inputs for gender, age, height, weight, and activity level.
+
+2. JAVASCRIPT HANDLES SUBMISSION
+   When you click "Calculate", JavaScript (static/js/app.js):
+   - Prevents page reload
+   - Gathers all form data
+   - Converts it to JSON format
+   - Sends a POST request to /calculate endpoint
+
+3. BACKEND PROCESSES REQUEST
+   FastAPI (main.py) receives the data:
+   - Converts units if needed (US → metric)
+   - Calculates BMR using Mifflin-St Jeor equation
+   - Applies activity multipliers
+   - Calculates maintenance, fat loss, and muscle gain calories
+   - Calculates macros (protein, fat, carbs)
+   - Returns results as JSON
+
+4. JAVASCRIPT DISPLAYS RESULTS
+   The frontend receives the JSON response and:
+   - Updates the results section with calculated values
+   - Shows three cards (maintenance, fat loss, muscle gain)
+   - Displays macros for each goal
+   - Scrolls smoothly to the results
+
+All communication happens without page reload (AJAX pattern).
+
+
+═══════════════════════════════════════════════════════════════
+  PROJECT STRUCTURE
+═══════════════════════════════════════════════════════════════
+
+calorie-tracker/
+│
+├── main.py                    # Backend FastAPI server
+│                              # - Serves HTML page
+│                              # - Handles /calculate endpoint
+│                              # - Performs all calculations
+│
+├── templates/
+│   └── index.html             # Frontend HTML page
+│                              # - Form inputs
+│                              # - Results display
+│
+├── static/
+│   ├── css/
+│   │   └── style.css          # Responsive styles
+│   │                          # - Mobile-first design
+│   │                          # - Flexbox/Grid layouts
+│   │
+│   └── js/
+│       └── app.js             # Frontend JavaScript
+│                              # - Form handling
+│                              # - API communication
+│                              # - Results display
+│
+├── requirements.txt           # Python dependencies
+│
+└── HOW_TO_RUN.txt            # This file
+
+
+═══════════════════════════════════════════════════════════════
+  TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+
+Problem: "Module not found" error
+Solution: Make sure you ran: pip install -r requirements.txt
+
+Problem: "Address already in use" error
+Solution: Another program is using port 8000. Either:
+    - Stop that program, OR
+    - Run: uvicorn main:app --reload --port 8001
+    - Then visit: http://127.0.0.1:8001
+
+Problem: Page doesn't load
+Solution: 
+    - Check if server is running (look for errors in terminal)
+    - Make sure you're using the correct URL
+    - Try refreshing the page
+
+
+═══════════════════════════════════════════════════════════════
+  FEATURES
+═══════════════════════════════════════════════════════════════
+
+✓ Mifflin-St Jeor BMR calculation
+✓ Activity level multipliers
+✓ Maintenance, fat loss (-20%), muscle gain (+15%) calories
+✓ Body recomposition macros:
+  • Protein: 2g per kg bodyweight
+  • Fat: 25% of calories
+  • Carbs: remaining calories
+✓ Unit conversion (US ↔ Metric)
+✓ Responsive design (mobile, tablet, desktop)
+✓ No database required
+✓ Single-page application (no page reloads)
+
+
+═══════════════════════════════════════════════════════════════
+
+Enjoy your calorie calculator! 🎯
